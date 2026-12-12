@@ -1,0 +1,22 @@
+{
+  "_说明": "器件库：type -> 从哪个真实 Multisim 文件(donor)复制哪个元件(comp)。refdes 是该元件在原文件里的编号，prefix 是编号前缀，section 是多单元芯片的单元号。pins 是引脚名，第一个为默认定位引脚。方向写在 type 名里：_H 横放（引脚 1 在左），_V 竖放（引脚 1 在上）。",
+  "RES_H":   {"donor": "exp1_design2", "comp": "R5",   "refdes": "R5",   "prefix": "R",   "pins": ["1", "2"], "value": "1M"},
+  "RES_V":   {"donor": "exp1_design1", "comp": "R1",   "refdes": "R1",   "prefix": "R",   "pins": ["1", "2"], "value": "10k"},
+  "CAP_H":   {"donor": "exp1_design1", "comp": "C1",   "refdes": "C1",   "prefix": "C",   "pins": ["1", "2"], "value": "10u"},
+  "CAP_V":   {"donor": "exp1_design1", "comp": "C2",   "refdes": "C2",   "prefix": "C",   "pins": ["1", "2"], "value": "100u"},
+  "POT_H":   {"donor": "exp1_design3", "comp": "R2",   "refdes": "R2",   "prefix": "R",   "pins": ["1", "2"], "value": "51k", "pot": true},
+  "POT_V":   {"donor": "exp2_final",   "comp": "R4",   "refdes": "R4",   "prefix": "R",   "pins": ["1", "2"], "value": "50k", "pot": true},
+  "NPN_2N2222": {"donor": "exp1_design1", "comp": "Q1", "refdes": "Q1",  "prefix": "Q",   "pins": ["C", "B", "E"]},
+  "NMOS_IRF540": {"donor": "exp1_design2", "comp": "Q1", "refdes": "Q1", "prefix": "Q",   "pins": ["D", "G", "S"]},
+  "INA_AD620":  {"donor": "exp1_design3", "comp": "U1", "refdes": "U1",  "prefix": "U",   "pins": ["IN+", "IN-", "VS-", "VS+", "OUT", "RG1", "REF", "RG2"]},
+  "CMP_LM393":  {"donor": "exp2_final",   "comp": "U2", "refdes": "U2A", "prefix": "U", "section": "A", "pins": ["1IN+", "1IN-", "VS-", "VS+", "1OUT"]},
+  "LED_V":   {"donor": "exp2_final",   "comp": "LED1", "refdes": "LED1", "prefix": "LED", "pins": ["A", "K"]},
+  "DIODE_1N4001_V": {"donor": "exp2_final", "comp": "D1", "refdes": "D1", "prefix": "D",  "pins": ["A", "K"]},
+  "SPDT":    {"donor": "exp2_final",   "comp": "S1",   "refdes": "S1",   "prefix": "S",   "pins": ["1", "2", "3"]},
+  "XFG":     {"donor": "exp1_design1", "comp": "XFG1", "refdes": "XFG1", "prefix": "XFG", "pins": ["1", "2", "3"]},
+  "XSC":     {"donor": "exp1_design1", "comp": "XSC1", "refdes": "XSC1", "prefix": "XSC", "pins": ["1", "2", "3", "4", "5", "6"]},
+  "XMM":     {"donor": "exp2_final",   "comp": "XMM1", "refdes": "XMM1", "prefix": "XMM", "pins": ["1", "2"]},
+  "VCC":     {"donor": "exp1_design1", "comp": "VCC",  "power": "VCC", "pins": ["VCC"]},
+  "VEE":     {"donor": "exp1_design3", "comp": "VEE",  "power": "VEE", "pins": ["VEE"]},
+  "GND":     {"donor": "exp1_design1", "comp": "0",    "power": "0",   "pins": ["1"]}
+}

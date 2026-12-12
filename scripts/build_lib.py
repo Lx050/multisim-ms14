@@ -128,6 +128,12 @@ class Design:
         if delta and stag.startswith('<CIITAnimationSymbolComp'):
             sblk = shift_animation_symbol(sblk, delta)
         elif delta:
+            if 'Transformer-M20=' not in stag:   # identity transform is stored by omitting the attributes
+                ident = ' Transformer-M00="1" Transformer-M01="0" Transformer-M10="0" Transformer-M11="1" Transformer-M20="0" Transformer-M21="0"'
+                stag2 = stag.replace(' Hidden="', ident + ' Hidden="', 1)
+                assert stag2 != stag
+                sblk = sblk.replace(stag, stag2, 1)
+                stag, t = stag2, xf(stag2)
             sblk = set_attr_first(sblk, stag[1:stag.index(' ')], 'Transformer-M20', fmt(t[4] + delta[0]))
             sblk = set_attr_first(sblk, stag[1:stag.index(' ')], 'Transformer-M21', fmt(t[5] + delta[1]))
         c.sblk, c.cblk, c.pblks = sblk, cblk, pblks
@@ -154,14 +160,14 @@ class Design:
         self.add_circuit_items(c.cblk + '\n' + ''.join(b + '\n' for b in c.pblks))
         self.circuit_list_add('Components', c.cid)
         for g, val in c.power_guids:
-            mod = '2' if 'VCC' in val else '1'
+            mod = '2' if ('VCC' in val or 'VEE' in val) else '1'
             self.add_netlabel(g, html_un(val), modifier=mod, overrule=html_un(val))
         # refdes manager
         pins = c._pinnets
         s = ''.join('<CSCH_CAPVirtualComponentPin Class="CSCH_CAPVirtualComponentPin" GUID="%s" PinName="&amp;ASC%s" lastnet="%s"/>\n'
                     % (c.guid, pn, '' if net in ('VCC', '0', '') else '&amp;ASC' + net) for pn, net in pins)
         self.insert_before('</Items>\n</Item>\n</ComponentPins>', s)
-        tmpl = re.search(r'<Item TreeInstancePath="[^"]*" TreeInstanceGuidPath="[^"]*" CiCompGUID="[^"]*" InstanceGUID="[^"]*"[^>]*/>', self.x).group(0)
+        tmpl = getattr(self, 'refdes_guid_tmpl', None) or re.search(r'<Item TreeInstancePath="[^"]*" TreeInstanceGuidPath="[^"]*" CiCompGUID="[^"]*" InstanceGUID="[^"]*"[^>]*/>', self.x).group(0)
         tmpl = re.sub(r'CiCompGUID="[^"]*"', 'CiCompGUID="&amp;ASC%s"' % c.guid, tmpl)
         tmpl = re.sub(r'InstanceGUID="[^"]*"', 'InstanceGUID="%s"' % new_guid(), tmpl)
         self.insert_before('</RefDesGUIDsForSave>', tmpl + '\n')
@@ -176,7 +182,7 @@ class Design:
         blk = blk.replace('CIRKey="&amp;ASC%s"' % key, 'CIRKey="&amp;ASC%s"' % cir, 1)
         blk = re.sub(r'IRNumber="-?\d+"', 'IRNumber="%d"' % number, blk, count=1)
         blk = re.sub(r'IRPrefix="[^"]*"', 'IRPrefix="&amp;ASC%s"' % prefix, blk, count=1)
-        path, design = doc_refdes_parts(self.x)
+        path, design = getattr(self, 'refdes_parts', None) or doc_refdes_parts(self.x)
         rd = '!0!0!0%s!0%s!01!0%s!0' % (refdes, path, design)
         size = len(rd.replace('!0', '\0')) + 2
         blk = re.sub(r'RefDesStrSize="\d+"', 'RefDesStrSize="%d"' % size, blk, count=1)
