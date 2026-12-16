@@ -21,7 +21,7 @@
 | `scripts/potscan.py` | 扫描若干文件里电位器的属性槽位（当初用来找“设定值存在哪”） |
 | `scripts/gen_lib.py` | **从零生成**：空白图纸 + 器件库 + 自动布线，输入一份 JSON 描述，输出 `.ms14`（见第 10 节） |
 | `scripts/compare_nets.py` | 比较两份设计的电气连接是否一致（不看布局、编号） |
-| `library/` | 器件库：4 份真实 Multisim 文件（用户自己的实验文件）+ `parts.json`（器件类型 → 从哪份文件复制哪个元件） |
+| `library/` | 器件库：5 份真实 Multisim 文件（用户自己的实验文件）+ `parts.json`（器件类型 → 从哪份文件复制哪个元件） |
 | `examples/gen_design1.json` | 从零生成实验一 Design1 的描述文件（已验证与原文件电气一致） |
 | `examples/gen_allparts.json` | 器件库冒烟测试：15 种器件全部接一遍 |
 | `examples/exp1_fix_l1.py` | 实验一的完整修改脚本（删线、改信号源接法、加旁路电容连线、改阻值、改信号源） |
@@ -496,6 +496,10 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 | `LED_V`、`DIODE_1N4001_V`、`SPDT` | LED、二极管、单刀双掷开关 | 实验二 |
 | `XFG`、`XSC`、`XMM` | 函数发生器、示波器、万用表 | 实验一、二 |
 | `VCC`、`VEE`、`GND` | 电源、负电源、地 | 实验一 |
+| `RELAY_EDR201A05_H`、`RELAY_NC_H` | 继电器 EDR201A05（常开）、常闭继电器符号（C1/C2/L1/L2，横放） | 实验三 |
+| `ISRC_V` | 独立电流源（竖放） | 实验三 |
+| `ZENER_1N4733A_V`、`ZENER_1N4735A_V` | 齐纳二极管 1N4733A（5.1 V）、1N4735A（6.2 V），竖放 | 实验三 |
+| `CMP_LM339`、`OPAMP_LM358` | 比较器 LM339、运放 LM358 的 A 单元 | 实验三 |
 
 **缺器件时**：
 - 请用户在 Multisim 里新建一个文件，放上缺的元件（方向摆成需要的样子），保存发来。
