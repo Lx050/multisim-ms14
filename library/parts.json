@@ -18,5 +18,12 @@
   "XMM":     {"donor": "exp2_final",   "comp": "XMM1", "refdes": "XMM1", "prefix": "XMM", "pins": ["1", "2"]},
   "VCC":     {"donor": "exp1_design1", "comp": "VCC",  "power": "VCC", "pins": ["VCC"]},
   "VEE":     {"donor": "exp1_design3", "comp": "VEE",  "power": "VEE", "pins": ["VEE"]},
-  "GND":     {"donor": "exp1_design1", "comp": "0",    "power": "0",   "pins": ["1"]}
+  "GND":     {"donor": "exp1_design1", "comp": "0",    "power": "0",   "pins": ["1"]},
+  "RELAY_EDR201A05_H": {"donor": "实验3--元件", "comp": "K1", "refdes": "K1",  "prefix": "K", "pins": ["C1", "C2", "L1", "L2"]},
+  "RELAY_NC_H":       {"donor": "实验3--元件", "comp": "X1", "refdes": "X1",  "prefix": "X", "pins": ["C1", "C2", "L1", "L2"]},
+  "ISRC_V":           {"donor": "实验3--元件", "comp": "I1", "refdes": "I1",  "prefix": "I", "pins": ["1", "2"]},
+  "ZENER_1N4733A_V":  {"donor": "实验3--元件", "comp": "D1", "refdes": "D1",  "prefix": "D", "pins": ["A", "K"]},
+  "ZENER_1N4735A_V":  {"donor": "实验3--元件", "comp": "D2", "refdes": "D2",  "prefix": "D", "pins": ["A", "K"]},
+  "CMP_LM339":   {"donor": "实验3--元件", "comp": "U2", "refdes": "U2A", "prefix": "U", "section": "A", "pins": ["1IN+", "1IN-", "VS-", "VS+", "1OUT"]},
+  "OPAMP_LM358": {"donor": "实验3--元件", "comp": "U3", "refdes": "U3A", "prefix": "U", "section": "A", "pins": ["1IN+", "1IN-", "VS-", "VS+", "1OUT"]}
 }

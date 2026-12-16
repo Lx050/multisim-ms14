@@ -119,7 +119,8 @@ def validate(path, refs=()):
     ci = re.search(r'<Item CiID="(\d+)" Class="CiCircuit">', x).group(1)
     cb = item(x, 'CiID', ci)
     for lst, kind in (('Components', 'CiComponent'), ('Nodes', 'CiNode'), ('Models', 'CiModel')):
-        listed = set(re.findall(r'CiID="(\d+)"', re.search(r'<%s>(.*?)</%s>' % (lst, lst), cb, re.S).group(1)))
+        lm = re.search(r'<%s>(.*?)</%s>' % (lst, lst), cb, re.S)
+        listed = set(re.findall(r'CiID="(\d+)"', lm.group(1))) if lm else set()
         actual = set(re.findall(r'<Item CiID="(\d+)" Class="%s">' % kind, x))
         if listed != actual:
             errs.append('%s list mismatch +%s -%s' % (lst, actual - listed, listed - actual))
