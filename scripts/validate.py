@@ -5,7 +5,8 @@ from msx import *
 
 
 def validate(path, refs=()):
-    x = open(path).read()
+    with open(path, encoding='utf-8-sig') as stream:
+        x = stream.read()
     errs = []
     import xml.dom.minidom as md
     md.parseString(x.encode('ascii', 'xmlcharrefreplace') if not x.isascii() else x)
@@ -144,16 +145,44 @@ def validate(path, refs=()):
 
 
 def _main():
-    # usage: python3 -I validate.py out.xml [more.xml ...] [--ref donor.xml ...]
-    args = sys.argv[1:]
-    refs = [args[i + 1] for i, a in enumerate(args) if a == '--ref']
-    files = [a for i, a in enumerate(args) if a != '--ref' and (i == 0 or args[i - 1] != '--ref')]
-    for p in files:
-        e, comps = validate(p, refs)
-        print('==', p.split('/')[-1], 'components:', len(comps), sorted(comps))
-        print('   ERRORS:' if e else '   OK', *e[:30], sep='\n   ')
-        pe = check_portids(open(p).read())
-        print('   PortID check:', 'OK' if not pe else pe[:10])
+    import argparse
+    from xml.parsers.expat import ExpatError
+
+    parser = argparse.ArgumentParser(description="Validate Multisim XML; return 1 on errors.")
+    parser.add_argument("files", nargs="+", help="decoded Multisim XML")
+    parser.add_argument("--ref", action="append", default=[], help="donor XML, repeat as needed")
+    parser.add_argument("--baseline", help="ignore only identical diagnostics from this XML")
+    args = parser.parse_args()
+
+    def inspect(path):
+        try:
+            structure, comps = validate(path, args.ref)
+            return structure, check_portids(open(path, encoding="utf-8-sig").read()), comps
+        except (OSError, ExpatError, UnicodeError, ValueError, KeyError, AttributeError, AssertionError) as exc:
+            parser.exit(1, f"{path}: cannot validate: {exc}\n")
+
+    # Compare complete diagnostics, including repeated occurrences.
+    ignored = collections.Counter()
+    if args.baseline:
+        b, p, _ = inspect(args.baseline)
+        ignored = collections.Counter(b + p)
+
+    failed = False
+    for path in args.files:
+        structure, ports, comps = inspect(path)
+        print("==", path, "components:", len(comps))
+        left = ignored.copy()
+        for diagnostic in structure + ports:
+            key = diagnostic
+            if left[key]:
+                left[key] -= 1
+                print("  BASELINE:", diagnostic)
+            else:
+                print("  ERROR:", diagnostic)
+                failed = True
+        if not structure and not ports:
+            print("  OK")
+    return int(failed)
 
 
 def check_portids(x):
@@ -171,4 +200,4 @@ def check_portids(x):
 
 
 if __name__ == '__main__':
-    _main()
+    sys.exit(_main())
