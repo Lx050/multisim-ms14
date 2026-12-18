@@ -3,7 +3,7 @@
 > 整理日期：2026-12-11
 > 对象：用程序直接读写 NI Multisim 14.x 的电路文件 `.ms14`，在**不打开 Multisim** 的情况下改接线、加元件、改参数、改电位器和信号源设置，再交给用户在 Multisim 里验证。
 > 来源项目：电子课实验二“路灯灯光控制”和实验一“传感器的放大电路设计”（三个放大电路）。
-> 用途：以后任何 AI 拿到 `.ms14` 文件和实验要求，照这份文档就能做出同样的结果。
+> 用途：给出可复用的编辑与验证方法。复现具体电路仍需匹配的原生底稿和供体；静态检查不能代替 Multisim 实跑。
 
 ## 新增：实验三、四复现手册
 
@@ -30,7 +30,7 @@
 | `examples/exp2_make_modules.py` | 实验二：从参考文件复制元件、搭出模块 B/C/D 和最终版 |
 | `sim/run.py` + `sim/*.lib` | ngspice 参考仿真（用同样的器件模型算出预期值，和用户在 Multisim 里的读数对照） |
 
-所有脚本都用 `python3 -I` 运行（只依赖标准库）。
+Python 编辑与检查脚本可使用 `python3 -I` 运行，仅依赖标准库。模拟示例另需 ngspice、匹配的输入文件。
 
 ---
 
@@ -291,7 +291,7 @@ assert not D.pending
 - 引用了 `'0'`；
 - 多个 VCC 或地符号各自成网。
 
-这些都是正常的。判断标准是：**修改后的文件不出现原文件没有的报错种类**。
+这些都是正常的。判断标准是：**逐条审阅基线，只允许同一条已解释的遗留诊断，不按类别放行**。
 
 ---
 
@@ -350,7 +350,7 @@ A = 峰值，F = 频率，用 `%.18e` 格式写。
 **交付前（自己做）**
 
 1. `validate.py 新.xml --ref 供体.xml`：
-   - 没有比原文件更多的报错种类；
+   - 没有新增的具体报错（用 `--baseline 原始.xml` 比对；严格模式为默认）；
    - `PortID check: OK`；
    - 没有从供体泄漏过来的 GUID。
 2. 存根数 = 导线数；每个新连接点至少连了两根线。
@@ -448,7 +448,7 @@ python3 -I scripts/wires.py work/d.xml                    # 看导线
 python3 -I scripts/netlist.py work/d.xml                  # 看网表
 python3 -I scripts/render.py work/d.xml work/d.svg        # 出图
 python3 -I my_fix.py                                      # 自己的修改脚本（照 examples/ 写）
-python3 -I scripts/validate.py work/d.xml work/f.xml      # 原文件和新文件都跑，对比报错种类
+python3 -I scripts/validate.py work/d.xml work/f.xml      # 逐份严格检查；确有遗留问题时可用 --baseline
 python3 -I scripts/ms14.py c work/f.xml out.ms14          # 编码
 cd sim && python3 -I run.py                               # ngspice 参考值（需 apt install ngspice）
 ```
@@ -464,3 +464,7 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 - 运行 `python3 -I examples/exp1_fix_l1.py 工作目录`（或实验二的两个脚本）；
 - 输出与当时交付的文件一致（随机 GUID 除外，已回归验证）。
 - 注意：`examples/` 里的导线、节点 ID 是那几份具体文件里的，换文件要重新用 `wires.py` 查。
+
+## 命令行回归测试
+
+在仓库根目录运行 `python3 -m unittest discover -s tests -v`。测试使用自建的极小输入，验证无效命令不会覆盖文件、编码往返、严格校验和基线对比；不需要上传作业文件，也不代替 Multisim 实跑。
