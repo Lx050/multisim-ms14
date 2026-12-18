@@ -1,29 +1,443 @@
 {
   "_说明": "器件库：type -> 从哪个真实 Multisim 文件(donor)复制哪个元件(comp)。refdes 是该元件在原文件里的编号，prefix 是编号前缀，section 是多单元芯片的单元号。pins 是引脚名，第一个为默认定位引脚。方向写在 type 名里：_H 横放（引脚 1 在左），_V 竖放（引脚 1 在上）。",
-  "RES_H":   {"donor": "exp1_design2", "comp": "R5",   "refdes": "R5",   "prefix": "R",   "pins": ["1", "2"], "value": "1M"},
-  "RES_V":   {"donor": "exp1_design1", "comp": "R1",   "refdes": "R1",   "prefix": "R",   "pins": ["1", "2"], "value": "10k"},
-  "CAP_H":   {"donor": "exp1_design1", "comp": "C1",   "refdes": "C1",   "prefix": "C",   "pins": ["1", "2"], "value": "10u"},
-  "CAP_V":   {"donor": "exp1_design1", "comp": "C2",   "refdes": "C2",   "prefix": "C",   "pins": ["1", "2"], "value": "100u"},
-  "POT_H":   {"donor": "exp1_design3", "comp": "R2",   "refdes": "R2",   "prefix": "R",   "pins": ["1", "2"], "value": "51k", "pot": true},
-  "POT_V":   {"donor": "exp2_final",   "comp": "R4",   "refdes": "R4",   "prefix": "R",   "pins": ["1", "2"], "value": "50k", "pot": true},
-  "NPN_2N2222": {"donor": "exp1_design1", "comp": "Q1", "refdes": "Q1",  "prefix": "Q",   "pins": ["C", "B", "E"]},
-  "NMOS_IRF540": {"donor": "exp1_design2", "comp": "Q1", "refdes": "Q1", "prefix": "Q",   "pins": ["D", "G", "S"]},
-  "INA_AD620":  {"donor": "exp1_design3", "comp": "U1", "refdes": "U1",  "prefix": "U",   "pins": ["IN+", "IN-", "VS-", "VS+", "OUT", "RG1", "REF", "RG2"]},
-  "CMP_LM393":  {"donor": "exp2_final",   "comp": "U2", "refdes": "U2A", "prefix": "U", "section": "A", "pins": ["1IN+", "1IN-", "VS-", "VS+", "1OUT"]},
-  "LED_V":   {"donor": "exp2_final",   "comp": "LED1", "refdes": "LED1", "prefix": "LED", "pins": ["A", "K"]},
-  "DIODE_1N4001_V": {"donor": "exp2_final", "comp": "D1", "refdes": "D1", "prefix": "D",  "pins": ["A", "K"]},
-  "SPDT":    {"donor": "exp2_final",   "comp": "S1",   "refdes": "S1",   "prefix": "S",   "pins": ["1", "2", "3"]},
-  "XFG":     {"donor": "exp1_design1", "comp": "XFG1", "refdes": "XFG1", "prefix": "XFG", "pins": ["1", "2", "3"]},
-  "XSC":     {"donor": "exp1_design1", "comp": "XSC1", "refdes": "XSC1", "prefix": "XSC", "pins": ["1", "2", "3", "4", "5", "6"]},
-  "XMM":     {"donor": "exp2_final",   "comp": "XMM1", "refdes": "XMM1", "prefix": "XMM", "pins": ["1", "2"]},
-  "VCC":     {"donor": "exp1_design1", "comp": "VCC",  "power": "VCC", "pins": ["VCC"]},
-  "VEE":     {"donor": "exp1_design3", "comp": "VEE",  "power": "VEE", "pins": ["VEE"]},
-  "GND":     {"donor": "exp1_design1", "comp": "0",    "power": "0",   "pins": ["1"]},
-  "RELAY_EDR201A05_H": {"donor": "实验3--元件", "comp": "K1", "refdes": "K1",  "prefix": "K", "pins": ["C1", "C2", "L1", "L2"]},
-  "RELAY_NC_H":       {"donor": "实验3--元件", "comp": "X1", "refdes": "X1",  "prefix": "X", "pins": ["C1", "C2", "L1", "L2"]},
-  "ISRC_V":           {"donor": "实验3--元件", "comp": "I1", "refdes": "I1",  "prefix": "I", "pins": ["1", "2"]},
-  "ZENER_1N4733A_V":  {"donor": "实验3--元件", "comp": "D1", "refdes": "D1",  "prefix": "D", "pins": ["A", "K"]},
-  "ZENER_1N4735A_V":  {"donor": "实验3--元件", "comp": "D2", "refdes": "D2",  "prefix": "D", "pins": ["A", "K"]},
-  "CMP_LM339":   {"donor": "实验3--元件", "comp": "U2", "refdes": "U2A", "prefix": "U", "section": "A", "pins": ["1IN+", "1IN-", "VS-", "VS+", "1OUT"]},
-  "OPAMP_LM358": {"donor": "实验3--元件", "comp": "U3", "refdes": "U3A", "prefix": "U", "section": "A", "pins": ["1IN+", "1IN-", "VS-", "VS+", "1OUT"]}
+  "RES_H": {
+    "donor": "exp1_design2",
+    "comp": "R5",
+    "refdes": "R5",
+    "prefix": "R",
+    "pins": [
+      "1",
+      "2"
+    ],
+    "value": "1M"
+  },
+  "RES_V": {
+    "donor": "exp1_design1",
+    "comp": "R1",
+    "refdes": "R1",
+    "prefix": "R",
+    "pins": [
+      "1",
+      "2"
+    ],
+    "value": "10k"
+  },
+  "CAP_H": {
+    "donor": "exp1_design1",
+    "comp": "C1",
+    "refdes": "C1",
+    "prefix": "C",
+    "pins": [
+      "1",
+      "2"
+    ],
+    "value": "10u"
+  },
+  "CAP_V": {
+    "donor": "exp1_design1",
+    "comp": "C2",
+    "refdes": "C2",
+    "prefix": "C",
+    "pins": [
+      "1",
+      "2"
+    ],
+    "value": "100u"
+  },
+  "POT_H": {
+    "donor": "exp1_design3",
+    "comp": "R2",
+    "refdes": "R2",
+    "prefix": "R",
+    "pins": [
+      "1",
+      "2"
+    ],
+    "value": "51k",
+    "pot": true
+  },
+  "POT_V": {
+    "donor": "exp2_final",
+    "comp": "R4",
+    "refdes": "R4",
+    "prefix": "R",
+    "pins": [
+      "1",
+      "2"
+    ],
+    "value": "50k",
+    "pot": true
+  },
+  "NPN_2N2222": {
+    "donor": "exp1_design1",
+    "comp": "Q1",
+    "refdes": "Q1",
+    "prefix": "Q",
+    "pins": [
+      "C",
+      "B",
+      "E"
+    ]
+  },
+  "NMOS_IRF540": {
+    "donor": "exp1_design2",
+    "comp": "Q1",
+    "refdes": "Q1",
+    "prefix": "Q",
+    "pins": [
+      "D",
+      "G",
+      "S"
+    ]
+  },
+  "INA_AD620": {
+    "donor": "exp1_design3",
+    "comp": "U1",
+    "refdes": "U1",
+    "prefix": "U",
+    "pins": [
+      "IN+",
+      "IN-",
+      "VS-",
+      "VS+",
+      "OUT",
+      "RG1",
+      "REF",
+      "RG2"
+    ]
+  },
+  "CMP_LM393": {
+    "donor": "exp2_final",
+    "comp": "U2",
+    "refdes": "U2A",
+    "prefix": "U",
+    "section": "A",
+    "pins": [
+      "1IN+",
+      "1IN-",
+      "VS-",
+      "VS+",
+      "1OUT"
+    ]
+  },
+  "LED_V": {
+    "donor": "exp2_final",
+    "comp": "LED1",
+    "refdes": "LED1",
+    "prefix": "LED",
+    "pins": [
+      "A",
+      "K"
+    ]
+  },
+  "DIODE_1N4001_V": {
+    "donor": "exp2_final",
+    "comp": "D1",
+    "refdes": "D1",
+    "prefix": "D",
+    "pins": [
+      "A",
+      "K"
+    ]
+  },
+  "SPDT": {
+    "donor": "exp2_final",
+    "comp": "S1",
+    "refdes": "S1",
+    "prefix": "S",
+    "pins": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "XFG": {
+    "donor": "exp1_design1",
+    "comp": "XFG1",
+    "refdes": "XFG1",
+    "prefix": "XFG",
+    "pins": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "XSC": {
+    "donor": "exp1_design1",
+    "comp": "XSC1",
+    "refdes": "XSC1",
+    "prefix": "XSC",
+    "pins": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  "XMM": {
+    "donor": "exp2_final",
+    "comp": "XMM1",
+    "refdes": "XMM1",
+    "prefix": "XMM",
+    "pins": [
+      "1",
+      "2"
+    ]
+  },
+  "VCC": {
+    "donor": "exp1_design1",
+    "comp": "VCC",
+    "power": "VCC",
+    "pins": [
+      "VCC"
+    ]
+  },
+  "VEE": {
+    "donor": "exp1_design3",
+    "comp": "VEE",
+    "power": "VEE",
+    "pins": [
+      "VEE"
+    ]
+  },
+  "GND": {
+    "donor": "exp1_design1",
+    "comp": "0",
+    "power": "0",
+    "pins": [
+      "1"
+    ]
+  },
+  "RELAY_EDR201A05_H": {
+    "donor": "实验3--元件",
+    "comp": "K1",
+    "refdes": "K1",
+    "prefix": "K",
+    "pins": [
+      "C1",
+      "C2",
+      "L1",
+      "L2"
+    ]
+  },
+  "RELAY_NC_H": {
+    "donor": "实验3--元件",
+    "comp": "X1",
+    "refdes": "X1",
+    "prefix": "X",
+    "pins": [
+      "C1",
+      "C2",
+      "L1",
+      "L2"
+    ]
+  },
+  "ISRC_V": {
+    "donor": "实验3--元件",
+    "comp": "I1",
+    "refdes": "I1",
+    "prefix": "I",
+    "pins": [
+      "1",
+      "2"
+    ]
+  },
+  "ZENER_1N4733A_V": {
+    "donor": "实验3--元件",
+    "comp": "D1",
+    "refdes": "D1",
+    "prefix": "D",
+    "pins": [
+      "A",
+      "K"
+    ]
+  },
+  "ZENER_1N4735A_V": {
+    "donor": "实验3--元件",
+    "comp": "D2",
+    "refdes": "D2",
+    "prefix": "D",
+    "pins": [
+      "A",
+      "K"
+    ]
+  },
+  "CMP_LM339": {
+    "donor": "实验3--元件",
+    "comp": "U2",
+    "refdes": "U2A",
+    "prefix": "U",
+    "section": "A",
+    "pins": [
+      "1IN+",
+      "1IN-",
+      "VS-",
+      "VS+",
+      "1OUT"
+    ]
+  },
+  "OPAMP_LM358": {
+    "donor": "实验3--元件",
+    "comp": "U3",
+    "refdes": "U3A",
+    "prefix": "U",
+    "section": "A",
+    "pins": [
+      "1IN+",
+      "1IN-",
+      "VS-",
+      "VS+",
+      "1OUT"
+    ]
+  },
+  "DCD_HEX": {
+    "donor": "实验4--元件",
+    "comp": "U1",
+    "refdes": "U1",
+    "prefix": "U",
+    "pins": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "SEVEN_SEG_COM_A": {
+    "donor": "实验4--元件",
+    "comp": "U2",
+    "refdes": "U2",
+    "prefix": "U",
+    "pins": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "COM"
+    ]
+  },
+  "TTL_74LS161D": {
+    "donor": "实验4--元件",
+    "comp": "U3",
+    "refdes": "U3",
+    "prefix": "U",
+    "pins": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "ENP",
+      "ENT",
+      "~LOAD",
+      "~CLR",
+      "CLK",
+      "QA",
+      "QB",
+      "QC",
+      "QD",
+      "RCO",
+      "GND",
+      "VCC"
+    ]
+  },
+  "TTL_74LS160D": {
+    "donor": "实验4--元件",
+    "comp": "U4",
+    "refdes": "U4",
+    "prefix": "U",
+    "pins": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "ENP",
+      "ENT",
+      "~LOAD",
+      "~CLR",
+      "CLK",
+      "QA",
+      "QB",
+      "QC",
+      "QD",
+      "RCO",
+      "GND",
+      "VCC"
+    ]
+  },
+  "TTL_74LS47D": {
+    "donor": "实验4--元件",
+    "comp": "U7",
+    "refdes": "U7",
+    "prefix": "U",
+    "pins": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "~LT",
+      "~RBI",
+      "~BI/RBO",
+      "OA",
+      "OB",
+      "OC",
+      "OD",
+      "OE",
+      "OF",
+      "OG",
+      "GND",
+      "VCC"
+    ]
+  },
+  "TTL_74LS74D": {
+    "donor": "实验4--元件",
+    "comp": "U8",
+    "refdes": "U8",
+    "prefix": "U",
+    "section": "A",
+    "pins": [
+      "1D",
+      "1CLK",
+      "~1CLR",
+      "~1PR",
+      "1Q",
+      "~1Q",
+      "GND",
+      "VCC"
+    ]
+  },
+  "TTL_74LS75D": {
+    "donor": "实验4--元件",
+    "comp": "U9",
+    "refdes": "U9",
+    "prefix": "U",
+    "section": "1",
+    "pins": [
+      "1D1",
+      "1D2",
+      "1LE",
+      "1Q1",
+      "1Q2",
+      "~1Q1",
+      "~1Q2",
+      "GND",
+      "VCC"
+    ]
+  },
+  "TTL_74LS04D": {
+    "donor": "实验4--元件",
+    "comp": "U10",
+    "refdes": "U10",
+    "prefix": "U",
+    "section": "A",
+    "pins": [
+      "1A",
+      "1Y",
+      "GND",
+      "VCC"
+    ]
+  }
 }
