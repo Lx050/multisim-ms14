@@ -17,10 +17,10 @@ python -I scripts/build_lab4.py --baseline "基础版.ms14" --mode both --output
 ## 八进制在 Windows Multisim 实跑
 
 1. 启动 Windows Multisim，点顶部 **File → Open**，进入刚才的输出目录，打开 `lab4-octal.ms14`。先不要点 Run；若当前正在仿真，先点顶部红色 **Stop**。
-2. 在图纸左边找到 **XFG1**，双击它。面板内选 **方波**（方形波形图标）。按标签核对：**Frequency** 先填 `44`，右侧单位选 **Hz**（不能是 fHz）；**Duty cycle** 填 `50 %`；**Amplitude** 填 `1.25 Vp`；**Offset** 填 `+1.25 V`；若有 **Rise/Fall time**，填 `10 ns` 或 `0.000000010 s`。已经正确的值不动。关闭面板，不改接线。
-3. 双击图纸左边的 **XFG2**，同样选方波。**Frequency** 填 `1 Hz`，**Duty cycle** 填 `1 %`，**Amplitude** 填 `1.25 Vp`，**Offset** 填 `+1.25 V`，如果面板显示上升/下降沿选项，保持 `10 ns`。相位等其余设置不改；关闭面板。
+2. 在图纸左边双击 **XFG1**，在仪器面板选 **Square wave（方波）**，即方形波形图标。按标签核对：**Frequency** 数值填 `44`、单位选 **Hz**（不要选 fHz）；**Duty cycle** 填 `50 %`；**Amplitude** 填 `1.25 Vp`；**Offset** 填 `+1.25 V`。选中方波后，点击 [**Set Rise/Fall Time**](https://www.ni.com/docs/en-US/bundle/multisim/page/topics/function-generator-settings.html)，把弹窗里的**上升时间**和**下降时间**分别设为 `10 ns`（若字段单位固定为秒，则两项都填 `0.000000010 s`）。确认并关闭弹窗，再关闭仪器面板。其他选项和接线不动。
+3. 在图纸左边双击 **XFG2**，同样选 **Square wave（方波）**。**Frequency** 数值填 `1`、单位选 **Hz**；**Duty cycle** 填 `1 %`；**Amplitude** 填 `1.25 Vp`；**Offset** 填 `+1.25 V`。点 **Set Rise/Fall Time**，**上升时间**和**下降时间**各为 `10 ns`（若字段单位固定为秒，则两项都填 `0.000000010 s`）。确认并关闭弹窗，再关闭仪器面板。其他选项和接线不动。
 4. 点顶部 **Simulate → Analyses and Simulation**，如果此前在跑扫描，切回 **Interactive Simulation**。点绿色 **Run**。观察至少两个仿真秒，不看刚启动的一瞬间。高位在左下，低位在右上；按高位、低位读，44 Hz 理论显示八进制 **13**。
 5. 点红色 **Stop**，双击 **XFG1**，只改 **Frequency** 数字，单位仍是 **Hz**，其余保持。改成 `32` 后运行，理论 **10**；再停下，改成 `64` 后运行，理论 **20**。原实验可能有相邻计数跳动，尤其在进位边界；记下主要读数和偶发值。最后用 **File → Save As** 另存已验证版，不覆盖仓库底稿。
-6. 若 44 Hz 没有主要显示 13，先停仿真核对 XFG1 的 **Hz / fHz**；然后用 **Tools → SPICE Netlist Viewer**（若该版本没有此项，可用 **File → Export** 寻找 SPICE 网表）核对源周期约 0.02273 s，并按 [排错表](experiment-03-04.md#从症状追回证据) 从输入、四分频、计数、锁存到显示逐级查。若不确定菜单位置，以实际版本或截图为准。
+6. 若 44 Hz 没有主要显示 13，先停仿真，双击 **XFG1** 再核对 **Frequency**：数值 `44`、单位 **Hz**。然后在顶部菜单点 [**View（视图）→ SPICE Netlist Viewer**](https://www.ni.com/docs/en-US/bundle/multisim/page/topics/view-menu.html)（不在 **Tools**）。若网表显示 XFG1 的周期字段，44 Hz 对应约 `0.02273 s`；如果没有列出这个字段，以 XFG1 面板为准，也可用示波器量连续两个上升沿之间的时间。随后按 [排错表](experiment-03-04.md#从症状追回证据) 从输入、四分频、计数、锁存到显示逐级查。
 
 已完成：用原生底稿生成两个文件，回读结构及关键接线与先前交付版一致，八进制可单独生成，错误底稿及覆盖旧文件会被拒绝。**未完成：Windows Multisim 的交互仿真实测**。这里的 13、10、20 是理论验收值。
