@@ -145,7 +145,34 @@ def xml_to_ms14(xml, blk=900000):
     return SIG + struct.pack("<II", len(xml), 0) + body
 
 
+def main():
+    import argparse
+    import os
+    from pathlib import Path
+    import tempfile
+
+    p = argparse.ArgumentParser(description="Encode/decode Multisim 14 files safely.")
+    p.add_argument("mode", choices=("c", "d"))
+    p.add_argument("src", type=Path)
+    p.add_argument("dst", type=Path)
+    a = p.parse_args()
+    temp = None
+    try:
+        if a.src.resolve() == a.dst.resolve() or (a.dst.exists() and a.src.samefile(a.dst)):
+            p.error("input and output must be different files")
+        data = a.src.read_bytes()
+        output = ms14_to_xml(data) if a.mode == "d" else xml_to_ms14(data)
+        with tempfile.NamedTemporaryFile(dir=a.dst.parent, delete=False) as f:
+            temp = Path(f.name)
+            f.write(output)
+        os.replace(temp, a.dst)
+        temp = None
+    except (OSError, AssertionError, IndexError, ValueError, struct.error) as exc:
+        p.exit(1, f"Conversion failed: {str(exc) or type(exc).__name__}\n")
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
-    mode, src, dst = sys.argv[1:4]
-    data = open(src, "rb").read()
-    open(dst, "wb").write(ms14_to_xml(data) if mode == "d" else xml_to_ms14(data))
+    main()
