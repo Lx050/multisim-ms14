@@ -7,6 +7,8 @@
 
 ## 新增：实验三、四复现手册
 
+- [一键生成十／八进制 .ms14 与 Windows 验收](docs/lab4-build-and-acceptance.md)：复用对应的原生基础底稿，保留三端函数发生器。
+
 - [AD590 测温、测速进制扩展：设计判断、逐步操作与排错](docs/experiment-03-04.md)
 - [给 AI 的仓库工作指引](AGENTS.md)
 - [测速接线检查器](scripts/check_lab4.py)：核验十六、十、八进制的关键网络与位权，不代替仿真。
