@@ -27,7 +27,24 @@
 
 本次电路中的“AD590”实际是固定直流源 I1（298 µA）。Temperature Sweep 只能改变仿真环境温度，不能令这个常数源自动变成 273 + t。其结果在 20～30 ℃ 近乎不变，不是更换数码管、万用表或重新接跟随器的理由。
 
-不改线，选 Simulate → Analyses and Simulation → Parameter Sweep。选 Device parameter → Device type: **Isource** → Name: **I1** → Parameter: **dc**。确认 Present value 是 298 µA。Start / Stop / Increment 用 293 / 303 / 5 µA；若输入框用 A，填写 0.000293 / 0.000303 / 0.000005。3 点，DC Operating Point。用 Edit analysis → Output 加入 V1、V2、VO。输出列表的 V(n) 应对应实物线网。
+三只表和接线保持不动。先停交互仿真并关掉 Grapher。在顶部点 **Simulate → Analyses and Simulation**，左侧分析列表点 **Parameter Sweep**。在右侧参数页，从上往下核对：
+
+| 位置 / 英文控件 | 具体选择或数值 |
+| --- | --- |
+| Sweep parameters → Sweep parameter | Device parameter，不选 Model 或 Temperature |
+| Device type | Isource。如果下拉框里同时有 Diode，选它下面的 Isource，不选 CCVS 或 Vsource |
+| Name | I1，也就是原图旁边标 0.000298 A 的电流源 |
+| Parameter | dc（直流电流） |
+| Present value / Description | 只读核对：应约 298 µA（0.000298 A），不改；描述应指直流电流 |
+| Points to sweep → Sweep variation type | Linear |
+| Start | 293 µA；输入框右边是 A 时填 0.000293 |
+| Stop | 303 µA；输入框右边是 A 时填 0.000303 |
+| Number of points | 3 |
+| Increment | 应为 5 µA，若显示 A 则为 0.000005；点数可填时让软件自动算，若点数只读，就填步长并核对点数为 3 |
+| More Options → Analysis to sweep | DC Operating Point，不选 Transient |
+| 框内其他不相关选项 | 保持现有设置；若有 Group all traces on one plot，可保持勾选，方便同看各电压 |
+
+在 Analysis to sweep 旁点 **Edit analysis…**。切到 **Output**，在左侧变量列表选 V1、V2、VO 所对应的 V(n)，逐个点 **Add** 加到右侧列表。节点名不确定时，先回电路图双击对应万用表正端那根线看 Net name；不要把器件引脚号填进去。确认右侧有三项后点 **OK** 回到扫描页，点底部 **Run**。结果应在 Grapher 打开，横轴是 I1.dc，不是 Temperature；应有 293、298、303 µA 三个点。
 
 | 等效温度 | I1 | V2 理论 | VO 理论 |
 | --- | --- | --- | --- |
@@ -78,9 +95,13 @@
 
 1. 原文件另存；把供体、模板、目标、未改项记下来。需要原生输出但只拿到 .cir，先取原 .ms14 或已验证的原生底稿。
 2. 解码：`python3 scripts/ms14.py d 原件.ms14 临时.xml`；用 `python3 scripts/netlist.py 临时.xml`、`wires.py`、`geom.py`核对名称、引脚、网络和布局。新增器件优先从真实供体克隆。检查端口与符号引用、唯一 RefDes、连线双向引用、供电、地与模型、显示权值。
-3. 用 `python3 scripts/validate.py 原始.xml 新版.xml` 对比。验证失败先看具体差异：如果原件已有名为 0 的占位引用，不代表新损坏；如新增缺失的 TTL 输入/输出模型、端口或导线引用则必须修好。编码再解码，用文件比对确认 XML 往返一致。
+3. 用 `python3 scripts/validate.py 原始.xml 新版.xml` 对比。结构或 PortID 错误会返回非零。已有可解释差异时，用 `--baseline 原始.xml` 与候选逐项对比，不按错误种类整类豁免。验证失败先看具体差异：如果原件已有名为 0 的占位引用，不代表新损坏；如新增缺失的 TTL 输入/输出模型、端口或导线引用则必须修好。编码再解码，用文件比对确认 XML 往返一致。
 4. 交付可编辑 .ms14，文件名含实验、进制和版本；无需先发本机路径。**新文件静态通过 ≠ 能在 Multisim 打开 ≠ 仿真通过。** 用目标版本打开、重新导出网表、核对波形和显示，再确认实跑。报告只标已验证项，失败项保留截图或经清理的最小网表重现。
 
 ### 自动验收示例
 
-从仓库根目录执行 `python3 -I scripts/check_lab4.py 文件.ms14 --mode octal`。另有 `hex`、`decimal` 两个模式。检查器对应本教程的器件编号分配（U3/U9 等）；自己的文件如果元件编号不同，先按网表做映射或修改检查器，不要为了过检测乱改电路。检查器确认关键网络、器件模型和显示位权，不检查函数发生器面板单位、脉冲时序或 Multisim 的实跑结果。参考器件逻辑见 [TI 74LS160/161 数据手册](https://www.ti.com/lit/ds/symlink/sn74ls161a.pdf)。
+从仓库根目录执行 `python3 -I scripts/check_lab4.py 文件.ms14 --mode octal`。另有 `hex`、`decimal` 两个模式。检查器对应本教程的器件编号分配（U3/U9 等）；自己的文件如果元件编号不同，先按网表做映射，例如 `--map U3=U20 --map U9=U21`，不要为了过检测乱改电路。检查器确认关键网络、器件模型和显示位权，不检查函数发生器面板单位、脉冲时序或 Multisim 的实跑结果。参考器件逻辑见 [TI 74LS160/161 数据手册](https://www.ti.com/lit/ds/symlink/sn74ls161a.pdf)。
+
+### 复现范围
+
+仓库公开的是方法、供体和检查器，不是完整课程作业原件。第一次使用自己的底稿，先确认两只原生 XFG、两个分频级和原锁存电路跑通，再按三种实现接线。命令行检查使用本教程的固定编号，不要把检查器当自动生成电路的程序。取得经过授权的原生底稿后，才运行原文件/候选的结构比较。
